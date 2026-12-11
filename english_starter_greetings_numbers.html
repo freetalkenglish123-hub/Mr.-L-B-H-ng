@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Starter – Greetings & Numbers</title>
+<style>
+:root{--ink:#24213a;--muted:#77758b;--plum:#641d38;--rose:#f6e9ee;--cream:#fffaf5;--gold:#f3c969;--green:#237a5b;--red:#b83b4b;--line:#eee5e8}
+*{box-sizing:border-box}body{margin:0;background:#f7f5f7;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#4e1731,#812d4c);color:white;padding:24px max(20px,calc((100% - 1050px)/2))}
+header .tag{font-size:12px;letter-spacing:2px;opacity:.8;font-weight:bold}h1{font-size:clamp(25px,4vw,38px);margin:8px 0}header p{margin:0;color:#f7e9ee}
+main{max-width:1050px;margin:24px auto;padding:0 16px 50px}.topgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.panel,.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px #3415270a}
+h2{font-size:21px;margin:0 0 12px}h3{margin:0 0 8px;font-size:17px}.muted{color:var(--muted);font-size:14px;line-height:1.5}
+.objectives{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{background:var(--rose);color:var(--plum);border-radius:30px;padding:7px 11px;font-size:12px;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#fbf7f8;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:22px;color:var(--plum)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab,button{border:0;border-radius:11px;padding:11px 15px;background:#eee9ed;color:var(--ink);font-weight:bold;cursor:pointer}.tab.active,button.primary{background:var(--plum);color:white}.tab:hover,button:hover{filter:brightness(.96)}button:disabled{opacity:.45;cursor:not-allowed}
+section{display:none}section.active{display:block}.lesson-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.phrase{padding:13px;background:#fff9fb;border:1px solid #f2e2e8;border-radius:12px;margin:8px 0}.phrase strong{display:block;font-size:18px;color:var(--plum)}.translation{font-size:13px;color:var(--muted);margin-top:4px}
+.numbers{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.number{border:1px solid var(--line);border-radius:12px;text-align:center;padding:12px 4px;background:#fff}.number b{display:block;background:var(--plum);color:white;border-radius:50%;width:40px;height:40px;line-height:40px;margin:0 auto 7px;font-size:19px}.number span{font-weight:bold}.number small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.dialogue{background:#fbf7f8;padding:15px;border-radius:13px;line-height:1.9}.speaker{font-weight:bold;color:var(--plum)}
+.callout{border-left:4px solid var(--gold);padding:10px 13px;background:#fffbef;border-radius:0 10px 10px 0;margin:12px 0;font-size:14px}
+.exercise{max-width:760px}.qtop{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:10px}.progress{height:8px;background:#eee;border-radius:10px;overflow:hidden;margin:10px 0 18px}.progress span{display:block;height:100%;background:var(--gold);width:0;transition:.2s}
+.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}.answer{background:white;border:1px solid #ddd3d9;text-align:left;padding:14px;border-radius:12px;font-size:15px}.answer.selected{border:2px solid var(--plum);background:var(--rose)}.answer.correct{border:2px solid var(--green);background:#edf8f2}.answer.wrong{border:2px solid var(--red);background:#fff0f1}
+.feedback{padding:12px;border-radius:10px;margin:12px 0;display:none;font-size:14px}.feedback.show{display:block}.feedback.good{background:#edf8f2;color:#176343}.feedback.bad{background:#fff0f1;color:#9c2939}
+.result{font-size:22px;font-weight:bold;color:var(--plum)}.gamecards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gamecard{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}.gamecard p{font-size:13px;color:var(--muted);min-height:38px}
+input[type=text]{padding:12px;border:1px solid #d9cdd4;border-radius:10px;font-size:16px;width:100%;max-width:350px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:700px){.topgrid,.lesson-grid{grid-template-columns:1fr}.numbers{grid-template-columns:repeat(4,1fr)}.gamecards{grid-template-columns:1fr}.answers{grid-template-columns:1fr}header{padding:22px 18px}.stats{gap:5px}.stat{padding:9px 4px}}
+</style>
+</head>
+<body>
+<header><div class="tag">ENGLISH STARTER • LEVEL A0–A1</div><h1>Greetings & Numbers</h1><p>Say hello, introduce yourself and share your phone number.</p></header>
+<main>
+<div class="topgrid">
+ <div class="panel"><h2>Welcome, learner!</h2><p class="muted">In this lesson, you will practise everyday greetings, ask and answer “How are you?”, and say numbers from 0 to 12. Then use them in a short phone-number conversation.</p>
+ <div class="objectives"><span class="chip">8 useful expressions</span><span class="chip">Numbers 0–12</span><span class="chip">Phone number practice</span></div></div>
+ <div class="panel"><h2>Your progress</h2><div class="stats"><div class="stat"><b id="score">0</b><small>Points</small></div><div class="stat"><b id="done">0/3</b><small>Games</small></div><div class="stat"><b id="accuracy">0%</b><small>Accuracy</small></div></div><p class="muted" id="saveNote">Your progress is saved on this device.</p></div>
+</div>
+<nav>
+<button class="tab active" data-tab="learn">1. Learn</button><button class="tab" data-tab="understand">2. Understand</button><button class="tab" data-tab="practice">3. Practice</button><button class="tab" data-tab="play">4. Play</button><button class="tab" data-tab="final">5. Final Challenge</button><button class="tab" data-tab="review">6. Review</button>
+</nav>
+<section id="learn" class="active">
+ <div class="panel"><h2>A. Greetings & useful expressions</h2><div class="lesson-grid" id="phrases"></div>
+ <div class="callout"><b>Remember:</b> “Good morning” is used in the morning. “Good afternoon” is used in the afternoon. “Good evening” is used when you meet someone in the evening.</div></div>
+ <div class="panel" style="margin-top:14px"><h2>B. Numbers 0–12</h2><div class="numbers" id="numbers"></div></div>
+ <div class="panel" style="margin-top:14px"><h2>C. Ask for a phone number</h2><div class="dialogue"><span class="speaker">A:</span> What’s your phone number?<br><span class="speaker">B:</span> It’s 024 756352. <span class="muted">(Use your own phone number.)</span></div><p class="muted">“What’s” = “What is”. Say each digit clearly. In this example, read the digits one by one: zero – two – four – seven – five – six – three – five – two.</p></div>
+</section>
+<section id="understand">
+ <div class="panel exercise"><h2>Quick knowledge check</h2><p class="muted">Choose the best answer. You will get instant feedback.</p><div id="checkArea"></div></div>
+</section>
+<section id="practice">
+ <div class="panel"><h2>Guided practice</h2><p class="muted">Practise saying the expressions aloud. Then complete the tasks.</p>
+ <h3>1. Complete the conversation</h3><div class="dialogue">A: Hello!<br>B: <select id="greeting"><option value="">Choose a reply</option><option>Hi!</option><option>Good night!</option><option>Goodbye!</option></select><br>A: How are you?<br>B: <select id="feeling"><option value="">Choose an answer</option><option>I'm fine, thank you.</option><option>Nice to meet you.</option><option>Good afternoon!</option></select></div>
+ <h3 style="margin-top:20px">2. Say your phone number</h3><p class="muted">Enter a practice number, then read it aloud digit by digit.</p><input id="phone" type="text" inputmode="numeric" placeholder="Example: 024756352" maxlength="15"><p id="phoneWords" class="muted">Your number in English will appear here.</p>
+ <button class="primary" onclick="checkPractice()">Check my practice</button><div id="practiceFeedback" class="feedback"></div></div>
+</section>
+<section id="play">
+ <div class="panel"><h2>Choose a game</h2><p class="muted">Each game has exactly 5 questions. Earn 10 points for each correct answer.</p><div class="gamecards">
+ <div class="gamecard"><h3>Game 1 · Greeting Match</h3><p>Choose the correct expression for each situation.</p><button class="primary" onclick="startGame(0)">Play game</button></div>
+ <div class="gamecard"><h3>Game 2 · Number Power</h3><p>Recognise number words and numerals.</p><button class="primary" onclick="startGame(1)">Play game</button></div>
+ <div class="gamecard"><h3>Game 3 · Real-life Talk</h3><p>Use greetings and phone-number language in context.</p><button class="primary" onclick="startGame(2)">Play game</button></div>
+ </div></div>
+ <div class="panel exercise" id="gameArea" style="margin-top:14px"><h2>Ready to play?</h2><p class="muted">Select a game above to begin.</p></div>
+</section>
+<section id="final">
+ <div class="panel exercise"><h2>Final Challenge</h2><p class="muted">Answer all five questions to check what you can use independently.</p><div id="finalArea"><button class="primary" onclick="startFinal()">Start final challenge</button></div></div>
+</section>
+<section id="review">
+ <div class="panel"><h2>Lesson review</h2><h3>Key expressions</h3><p>Hello! · Hi! · Good morning! · Good afternoon! · Good evening! · How are you? · I’m fine, thank you. · Nice to meet you.</p><h3>Key language</h3><p><b>What’s your phone number?</b><br><b>It’s + phone number.</b></p><h3>Numbers</h3><p>0 zero · 1 one · 2 two · 3 three · 4 four · 5 five · 6 six · 7 seven · 8 eight · 9 nine · 10 ten · 11 eleven · 12 twelve.</p><div class="callout"><b>Common mistake:</b> When someone asks “How are you?”, answer with “I’m fine, thank you.” “Nice to meet you” is used when meeting someone for the first time.</div><h3>Your results</h3><p class="result" id="finalScore">0 points</p><p id="report" class="muted">Complete the games to see your learning report.</p><button onclick="resetAll()">Reset all progress</button></div>
+</section>
+</main><footer>Small steps every day. Real English for real life.</footer>
+<script>
+const expressions=[
+["Hello!","Xin chào!"],["Hi!","Chào bạn!"],["Good morning!","Chào buổi sáng!"],["Good afternoon!","Chào buổi chiều!"],["Good evening!","Chào buổi tối!"],["How are you?","Bạn khỏe không?"],["I'm fine, thank you.","Tôi khỏe, cảm ơn bạn."],["Nice to meet you.","Rất vui được gặp bạn."]
+];
+const nums=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
+const numberIPA=["/ˈzɪərəʊ/","/wʌn/","/tuː/","/θriː/","/fɔːr/","/faɪv/","/sɪks/","/ˈsevən/","/eɪt/","/naɪn/","/ten/","/ɪˈlevən/","/twelv/"];
+document.getElementById('phrases').innerHTML=expressions.map((p,i)=>`<div class="phrase"><strong>${i+1}. ${p[0]}</strong><div class="translation">${p[1]}</div></div>`).join('');
+document.getElementById('numbers').innerHTML=nums.map((n,i)=>`<div class="number"><b>${i}</b><span>${n}</span><small>${numberIPA[i]}</small></div>`).join('');
+let points=0,correct=0,attempts=0,completed=new Set(),activeSet=[],qIndex=0,gameScore=0;
+const checks=[
+{q:"You meet a friend in the morning. What do you say?",a:["Good morning!","Good evening!","Good afternoon!"],c:0,e:"Use “Good morning!” in the morning."},
+{q:"Someone asks “How are you?” Choose the answer.",a:["Nice to meet you.","I'm fine, thank you.","Good evening!"],c:1,e:"“I'm fine, thank you” answers “How are you?”"},
+{q:"Which number is “eleven”?",a:["7","11","12"],c:1,e:"Eleven is number 11."},
+{q:"How do you ask for someone's phone number?",a:["How old are you?","What's your name?","What's your phone number?"],c:2,e:"Ask: “What's your phone number?”"},
+{q:"Which expression means “Rất vui được gặp bạn”?",a:["Nice to meet you.","Hi!","Good afternoon!"],c:0,e:"“Nice to meet you” means “Rất vui được gặp bạn”."}
+];
+function renderQuiz(target,qs,onFinish){let idx=0,score=0,answered=false;function draw(){answered=false;let q=qs[idx];target.innerHTML=`<div class="qtop"><span>Question ${idx+1} of ${qs.length}</span><span>${score*10} points</span></div><div class="progress"><span style="width:${idx/qs.length*100}%"></span></div><h3>${q.q}</h3><div class="answers">${q.a.map((a,i)=>`<button class="answer" data-i="${i}">${a}</button>`).join('')}</div><div class="feedback" id="fb"></div><button class="primary" id="next" disabled>${idx===qs.length-1?'See result':'Next question'}</button>`;
+target.querySelectorAll('.answer').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;let ok=+b.dataset.i===q.c;if(ok){score++;correct++;points+=10;document.getElementById('score').textContent=points;}attempts++;b.classList.add(ok?'correct':'wrong');if(!ok)target.querySelectorAll('.answer')[q.c].classList.add('correct');let fb=target.querySelector('#fb');fb.className='feedback show '+(ok?'good':'bad');fb.textContent=(ok?'Correct! ':'Not quite. ')+q.e;target.querySelector('#next').disabled=false;updateStats();});
+target.querySelector('#next').onclick=()=>{if(!answered)return;idx++;if(idx<qs.length)draw();else onFinish(score);};}draw();}
+renderQuiz(document.getElementById('checkArea'),checks,s=>{document.getElementById('checkArea').innerHTML=`<p class="result">You scored ${s}/5</p><p class="muted">Review any expressions you found difficult, then continue to Practice.</p>`;});
+function checkPractice(){let good=document.getElementById('greeting').value==='Hi!'&&document.getElementById('feeling').value==="I'm fine, thank you.";let f=document.getElementById('practiceFeedback');f.className='feedback show '+(good?'good':'bad');f.textContent=good?'Well done! Your conversation is correct.':'Check your choices: reply to “Hello!” with “Hi!” and answer “How are you?” with “I’m fine, thank you.”';}
+document.getElementById('phone').addEventListener('input',e=>{let s=e.target.value.replace(/\D/g,'');document.getElementById('phoneWords').textContent=s?Array.from(s).map(d=>nums[+d]||'').join(' – '):'Your number in English will appear here.';});
+const games=[
+[
+{q:"You meet someone for the first time. What can you say?",a:["Nice to meet you.","Good night.","I'm fine."],c:0,e:"Say “Nice to meet you” when you meet someone for the first time."},
+{q:"It is the afternoon. Choose the greeting.",a:["Good morning!","Good afternoon!","Good evening!"],c:1,e:"Use “Good afternoon” in the afternoon."},
+{q:"Choose the correct Vietnamese meaning of “Hi!”",a:["Tạm biệt!","Chào bạn!","Cảm ơn!"],c:1,e:"“Hi!” means “Chào bạn!”"},
+{q:"Which phrase asks about someone's health?",a:["How are you?","What's your phone number?","Nice to meet you."],c:0,e:"“How are you?” asks how someone is."},
+{q:"Choose a polite answer to “How are you?”",a:["I'm fine, thank you.","Good morning.","What's your number?"],c:0,e:"“I'm fine, thank you” is a suitable answer."}
+],
+[
+{q:"Choose the word for 0.",a:["zero","one","ten"],c:0,e:"0 is zero."},
+{q:"Which numeral means “eight”?",a:["6","8","11"],c:1,e:"Eight is 8."},
+{q:"What comes after ten?",a:["nine","twelve","eleven"],c:2,e:"Eleven comes after ten."},
+{q:"Choose the word for 12.",a:["twelve","two","twenty"],c:0,e:"12 is twelve."},
+{q:"Which number is “five”?",a:["4","5","7"],c:1,e:"Five is 5."}
+],
+[
+{q:"A: What's your phone number? B: ...",a:["It's 024756352.","I'm fine, thanks.","Nice to meet you."],c:0,e:"Use “It's” followed by your phone number."},
+{q:"Which question matches the answer “It's 0912345678.”?",a:["How are you?","What's your phone number?","Good morning?"],c:1,e:"The answer gives a phone number."},
+{q:"Choose the correct response: A: Good evening! B: ...",a:["Good evening!","I'm twelve.","It's zero."],c:0,e:"You can return the same greeting."},
+{q:"How should you practise saying a phone number?",a:["Say the digits clearly one by one.","Read it as a long word.","Skip the first digit."],c:0,e:"Say each digit clearly."},
+{q:"A: Hello! B: Hi! A: How are you? B: ...",a:["It's 024.","I'm fine, thank you.","Nice to meet you? "],c:1,e:"“I'm fine, thank you” answers the question."}
+]];
+function startGame(n){document.querySelector('[data-tab="play"]').click();let area=document.getElementById('gameArea');area.innerHTML=`<h2>${['Greeting Match','Number Power','Real-life Talk'][n]}</h2>`;renderQuiz(area,games[n],s=>{completed.add(n);document.getElementById('done').textContent=completed.size+'/3';area.innerHTML=`<h2>Game complete!</h2><p class="result">${s}/5 correct · ${s*10} points</p><p class="muted">${s>=4?'Excellent work!': 'Good effort. Review the lesson and try again.'}</p><button class="primary" onclick="startGame(${n})">Play again</button>`;updateStats();});}
+const finalQs=[
+{q:"Choose the correct greeting for the morning.",a:["Good evening!","Good morning!","Good afternoon!"],c:1,e:"Good morning is used in the morning."},
+{q:"Complete: “How are you?” – “_____”",a:["I'm fine, thank you.","What's your phone number?","Nice to meet you."],c:0,e:"This is the response practised in the lesson."},
+{q:"Which word means number 9?",a:["nine","seven","eleven"],c:0,e:"9 is nine."},
+{q:"Complete: “What's your _____?” – “It's 024...”",a:["name","phone number","morning"],c:1,e:"Ask “What's your phone number?”"},
+{q:"Choose the correct sequence after 10.",a:["ten, twelve, eleven","ten, eleven, twelve","ten, nine, twelve"],c:1,e:"The sequence is ten, eleven, twelve."}
+];
+function startFinal(){renderQuiz(document.getElementById('finalArea'),finalQs,s=>{document.getElementById('finalArea').innerHTML=`<h2>Challenge complete!</h2><p class="result">${s}/5 correct</p><p>${s>=4?'You can use the key language confidently.': 'Review the expressions and numbers, then try again.'}</p><button onclick="startFinal()">Try again</button>`;document.getElementById('finalScore').textContent=points+' points';document.getElementById('report').textContent=`You have completed ${completed.size} of 3 games. Overall recorded accuracy: ${attempts?Math.round(correct/attempts*100):0}%. ${s>=4?'Your final challenge was strong.':'Practise greetings, number words and the phone-number exchange again.'}`;});}
+function updateStats(){document.getElementById('accuracy').textContent=attempts?Math.round(correct/attempts*100)+'%':'0%';document.getElementById('finalScore').textContent=points+' points';document.getElementById('report').textContent=`You have completed ${completed.size} of 3 games. Recorded accuracy: ${attempts?Math.round(correct/attempts*100):0}%.`;}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('main section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');});
+function resetAll(){if(!confirm('Reset this lesson progress?'))return;points=correct=attempts=0;completed.clear();document.getElementById('score').textContent='0';document.getElementById('done').textContent='0/3';updateStats();document.getElementById('report').textContent='Progress has been reset.';}
+</script>
+</body></html>
